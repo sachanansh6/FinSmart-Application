@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finsmart | Personal Finance Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow">Personal finance tracker</p>
+        <h1>Finsmart</h1>
+        <p class="hero__text">
+          Track income, expenses, and your live balance in one polished dashboard.
+        </p>
+      </div>
+      <div class="hero__card">
+        <p class="hero__label">Current Balance</p>
+        <h2 id="balance">Rs 0.00</h2>
+        <div class="hero__stats">
+          <div>
+            <span>Income</span>
+            <strong id="incomeTotal">Rs 0.00</strong>
+          </div>
+          <div>
+            <span>Expenses</span>
+            <strong id="expenseTotal">Rs 0.00</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel panel--form">
+        <div class="panel__header">
+          <h3>Add Transaction</h3>
+          <p>Log every income or expense in seconds.</p>
+        </div>
+
+        <form id="transactionForm" class="transaction-form">
+          <label>
+            <span>Title</span>
+            <input type="text" id="title" name="title" placeholder="Salary, groceries, rent" required>
+          </label>
+
+          <label>
+            <span>Amount</span>
+            <input type="number" id="amount" name="amount" placeholder="Enter amount" min="0.01" step="0.01" required>
+          </label>
+
+          <label>
+            <span>Category</span>
+            <input type="text" id="category" name="category" placeholder="Bills, food, freelance" required>
+          </label>
+
+          <label>
+            <span>Type</span>
+            <select id="type" name="type" required>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </label>
+
+          <button type="submit">Add Transaction</button>
+        </form>
+      </section>
+
+      <section class="panel panel--summary">
+        <div class="panel__header">
+          <h3>Overview</h3>
+          <p>A quick snapshot of your money flow.</p>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card summary-card--income">
+            <span>Total Income</span>
+            <strong id="incomeCard">Rs 0.00</strong>
+          </article>
+          <article class="summary-card summary-card--expense">
+            <span>Total Expenses</span>
+            <strong id="expenseCard">Rs 0.00</strong>
+          </article>
+          <article class="summary-card summary-card--balance">
+            <span>Net Balance</span>
+            <strong id="balanceCard">Rs 0.00</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel panel--history">
+        <div class="panel__header">
+          <h3>Transaction History</h3>
+          <p>Your latest financial activity appears here.</p>
+        </div>
+
+        <div id="transactionList" class="transaction-list">
+          <div class="empty-state" id="emptyState">
+            <h4>No transactions yet</h4>
+            <p>Add your first income or expense to start tracking with Finsmart.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
